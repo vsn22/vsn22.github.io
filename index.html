@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venkat Sai Naidu — DevOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #030508;
+    --deep: #080d14;
+    --surface: #0d1520;
+    --card: #101a27;
+    --border: #1a2d42;
+    --green: #00ff88;
+    --green-dim: #00cc6a;
+    --green-glow: rgba(0,255,136,0.15);
+    --cyan: #00d4ff;
+    --orange: #ff6b2b;
+    --text: #c8d8e8;
+    --muted: #4a6480;
+    --white: #e8f4ff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--green);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+    box-shadow: 0 0 20px var(--green), 0 0 40px rgba(0,255,136,0.3);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(0,255,136,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* SCANLINES OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 9990;
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9989;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(3,5,8,0.95), transparent);
+    border-bottom: 1px solid rgba(0,255,136,0.05);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px var(--green);
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::before {
+    content: '> ';
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::before { opacity: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* SVG MOUNTAIN BACKGROUND */
+  .mountain-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    perspective: 500px;
+    transform: rotateX(10deg);
+    transform-origin: bottom;
+    animation: gridPulse 4s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 0 5rem;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.2);
+    color: var(--green);
+    padding: 0.4rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: 4px;
+    animation: fadeUp 0.8s ease 0.2s both;
+    text-shadow: 0 0 80px rgba(0,255,136,0.15);
+  }
+  .hero-name .highlight {
+    color: var(--green);
+    text-shadow: 0 0 30px var(--green), 0 0 60px rgba(0,255,136,0.4);
+  }
+
+  .hero-title {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-top: 1rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .hero-desc {
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    max-width: 480px;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+    animation: fadeUp 0.8s ease 0.8s both;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: var(--black);
+    padding: 0.8rem 2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 700;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover {
+    background: var(--white);
+    box-shadow: 0 0 30px var(--green);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--green);
+    padding: 0.8rem 2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,255,136,0.3);
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-ghost:hover {
+    border-color: var(--green);
+    background: var(--green-glow);
+    transform: translateY(-2px);
+  }
+
+  /* TERMINAL WIDGET */
+  .terminal {
+    position: absolute;
+    right: 5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    background: rgba(8,13,20,0.9);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    animation: fadeUp 1s ease 1s both;
+    z-index: 10;
+  }
+  .terminal-header {
+    background: rgba(13,21,32,0.9);
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .t-dot.red { background: #ff5f57; }
+  .t-dot.yellow { background: #febc2e; }
+  .t-dot.green { background: #28c840; }
+  .terminal-title { font-size: 0.6rem; color: var(--muted); margin-left: 0.5rem; letter-spacing: 1px; }
+  .terminal-body {
+    padding: 1.2rem;
+    font-size: 0.7rem;
+    line-height: 2;
+    min-height: 220px;
+  }
+  .t-line { display: flex; gap: 0.5rem; }
+  .t-prompt { color: var(--green); flex-shrink: 0; }
+  .t-cmd { color: var(--white); }
+  .t-output { color: var(--muted); padding-left: 1rem; }
+  .t-output.success { color: var(--green); }
+  .t-output.info { color: var(--cyan); }
+  .t-cursor {
+    display: inline-block;
+    width: 8px; height: 1em;
+    background: var(--green);
+    animation: blink 0.8s step-end infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5rem;
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--green);
+    text-shadow: 0 0 20px var(--green);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+  .stat-divider { width: 1px; background: var(--border); }
+
+  /* SECTIONS */
+  section { padding: 6rem 5rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(0,255,136,0.08);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .section-title-wrap {}
+  .section-eyebrow {
+    font-size: 0.6rem;
+    color: var(--green);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--white);
+    letter-spacing: 3px;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* SKILLS GRID */
+  #skills { background: var(--deep); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--green-glow), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(0,255,136,0.3); transform: translateY(-4px); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .skill-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 0.8rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.6rem;
+    padding: 0.3rem 0.7rem;
+    background: rgba(0,255,136,0.06);
+    border: 1px solid rgba(0,255,136,0.15);
+    color: var(--green);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .tag.cyan {
+    background: rgba(0,212,255,0.06);
+    border-color: rgba(0,212,255,0.15);
+    color: var(--cyan);
+  }
+  .tag.orange {
+    background: rgba(255,107,43,0.06);
+    border-color: rgba(255,107,43,0.15);
+    color: var(--orange);
+  }
+
+  /* SKILL BARS */
+  .skill-bars { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+  .bar-item {}
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.62rem; color: var(--muted); margin-bottom: 0.3rem; }
+  .bar-label span:last-child { color: var(--green); }
+  .bar-track {
+    height: 3px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--green), var(--cyan));
+    width: 0;
+    transition: width 1.5s ease;
+    box-shadow: 0 0 8px var(--green);
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--black); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 15px; height: 15px;
+    background: var(--green);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+    opacity: 0.5;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(0,255,136,0.3); transform: translateY(-4px); }
+  .project-card:hover::after { opacity: 1; }
+  .project-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--card), rgba(0,255,136,0.03));
+    border-color: rgba(0,255,136,0.2);
+  }
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(0,255,136,0.05);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .project-tag {
+    font-size: 0.58rem;
+    color: var(--green);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .project-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+  }
+  .project-desc {
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+
+  /* HIKER SECTION */
+  #hiker {
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+  #hiker::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 300px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='rgba(0,255,136,0.03)' d='M0,300 L0,200 L120,150 L240,180 L360,100 L480,140 L600,60 L720,100 L840,40 L960,80 L1080,20 L1200,60 L1320,30 L1440,50 L1440,300 Z'/%3E%3Cpath fill='rgba(0,212,255,0.02)' d='M0,300 L0,240 L80,210 L160,230 L280,170 L400,200 L520,130 L640,160 L760,90 L880,120 L1000,70 L1120,100 L1240,50 L1360,80 L1440,60 L1440,300 Z'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center bottom;
+  }
+  .hiker-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hiker-text p {
+    font-size: 0.78rem;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .hiker-text p strong { color: var(--green); }
+  .trails-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .trail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+    transition: all 0.3s;
+  }
+  .trail-card:hover { border-color: rgba(0,255,136,0.3); }
+  .trail-peak {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .trail-elev {
+    font-size: 0.65rem;
+    color: var(--green);
+    letter-spacing: 2px;
+    margin: 0.2rem 0 0.5rem;
+  }
+  .trail-loc { font-size: 0.62rem; color: var(--muted); }
+
+  /* DEVOPS PHILOSOPHY */
+  .philosophy {
+    background: var(--card);
+    border: 1px solid rgba(0,255,136,0.15);
+    padding: 2.5rem;
+    margin-top: 2rem;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px));
+  }
+  .philosophy::before {
+    content: '"';
+    position: absolute;
+    top: -1rem; left: 2rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: rgba(0,255,136,0.1);
+    line-height: 1;
+  }
+  .philosophy p {
+    font-family: 'Space Mono', monospace;
+    font-style: italic;
+    font-size: 0.8rem;
+    line-height: 2;
+    color: var(--text);
+  }
+
+  /* CONTACT */
+  #contact { background: var(--black); text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-inner p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 2.5rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    color: var(--green);
+    border-color: rgba(0,255,136,0.3);
+    background: var(--green-glow);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 2rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  footer span { color: var(--green); }
+
+  /* SCROLL PROGRESS */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--green), var(--cyan));
+    z-index: 9999;
+    box-shadow: 0 0 10px var(--green);
+    transition: width 0.1s;
+  }
+
+  /* ANIMATED ELEMENTS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* GLITCH */
+  .glitch {
+    position: relative;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+  .glitch::before {
+    color: var(--cyan);
+    animation: glitch1 3s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+  .glitch::after {
+    color: var(--orange);
+    animation: glitch2 3s infinite;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+  @keyframes glitch1 {
+    0%, 90%, 100% { transform: translate(0); opacity: 0; }
+    91% { transform: translate(-3px, 1px); opacity: 0.8; }
+    93% { transform: translate(3px, -1px); opacity: 0.8; }
+    95% { transform: translate(0); opacity: 0; }
+  }
+  @keyframes glitch2 {
+    0%, 92%, 100% { transform: translate(0); opacity: 0; }
+    93% { transform: translate(3px, 1px); opacity: 0.8; }
+    95% { transform: translate(-3px, -1px); opacity: 0.8; }
+    97% { transform: translate(0); opacity: 0; }
+  }
+
+  /* FLOATING PARTICLES */
+  .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) translateX(60px); opacity: 0; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    #hero { flex-direction: column; align-items: flex-start; }
+    .hero-content { padding: 8rem 2rem 2rem; }
+    .terminal { position: relative; right: auto; top: auto; transform: none; width: 100%; margin: 2rem; }
+    section { padding: 4rem 2rem; }
+    .stats-bar { padding: 1.5rem 2rem; flex-wrap: wrap; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .hiker-content { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VSN<span>.</span></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#hiker">Trails</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="mountain-bg">
+    <svg viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#030508"/>
+          <stop offset="100%" stop-color="#0a1525"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky)"/>
+      <!-- Stars -->
+      <g opacity="0.7">
+        <circle cx="100" cy="80" r="1" fill="white" opacity="0.6"/>
+        <circle cx="250" cy="40" r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="400" cy="100" r="1" fill="white" opacity="0.5"/>
+        <circle cx="600" cy="60" r="1" fill="white" opacity="0.7"/>
+        <circle cx="750" cy="30" r="1.5" fill="white" opacity="0.6"/>
+        <circle cx="900" cy="90" r="1" fill="white" opacity="0.8"/>
+        <circle cx="1100" cy="50" r="1" fill="white" opacity="0.5"/>
+        <circle cx="1300" cy="70" r="1.5" fill="white" opacity="0.7"/>
+        <circle cx="180" cy="150" r="1" fill="white" opacity="0.4"/>
+        <circle cx="500" cy="130" r="1" fill="white" opacity="0.6"/>
+        <circle cx="820" cy="140" r="1.5" fill="white" opacity="0.5"/>
+        <circle cx="1050" cy="110" r="1" fill="white" opacity="0.7"/>
+        <circle cx="1350" cy="120" r="1" fill="white" opacity="0.6"/>
+      </g>
+      <!-- Far mountains (dark) -->
+      <path d="M0,900 L0,580 L100,500 L200,540 L300,460 L400,510 L500,420 L600,470 L700,390 L800,440 L900,360 L1000,410 L1100,380 L1200,430 L1300,370 L1400,400 L1440,380 L1440,900 Z" fill="#060c16" opacity="0.9"/>
+      <!-- Mid mountains -->
+      <path d="M0,900 L0,650 L80,600 L180,640 L280,570 L380,610 L500,530 L600,570 L720,490 L820,540 L940,470 L1040,510 L1160,460 L1280,500 L1380,470 L1440,490 L1440,900 Z" fill="#080d18" opacity="0.95"/>
+      <!-- Snow caps -->
+      <path d="M500,420 L520,390 L540,370 L560,390 L580,420 Z" fill="rgba(0,255,136,0.15)" filter="url(#glow)"/>
+      <path d="M700,390 L720,360 L740,340 L760,360 L780,390 Z" fill="rgba(0,255,136,0.12)" filter="url(#glow)"/>
+      <path d="M900,360 L920,330 L940,310 L960,330 L980,360 Z" fill="rgba(0,212,255,0.1)" filter="url(#glow)"/>
+      <!-- Near mountains (darkest) -->
+      <path d="M0,900 L0,720 L150,680 L300,720 L450,660 L600,700 L750,630 L900,680 L1050,620 L1200,660 L1350,640 L1440,660 L1440,900 Z" fill="#060b14"/>
+      <!-- Ground glow -->
+      <ellipse cx="720" cy="850" rx="500" ry="60" fill="rgba(0,255,136,0.03)"/>
+    </svg>
+  </div>
+
+  <div class="hero-grid"></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Available for opportunities
+    </div>
+    <h1 class="hero-name glitch" data-text="VENKAT SAI NAIDU">
+      VENKAT<br><span class="highlight">SAI NAIDU</span>
+    </h1>
+    <div class="hero-title">// DevOps Engineer &amp; Summit Seeker</div>
+    <p class="hero-desc">
+      Automating infrastructure by day, scaling mountain peaks by weekend.<br>
+      I deploy pipelines as confidently as I deploy myself to remote trails.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- Terminal -->
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="t-dot red"></div>
+      <div class="t-dot yellow"></div>
+      <div class="t-dot green"></div>
+      <div class="terminal-title">venkat@devops-terminal ~ zsh</div>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" data-count="5">0</div>
+    <div class="stat-label">Years Experience</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="40">0</div>
+    <div class="stat-label">Pipelines Deployed</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="99">0</div>
+    <div class="stat-label">% Uptime SLA</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="15">0</div>
+    <div class="stat-label">Peaks Summited</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num" data-count="120">0</div>
+    <div class="stat-label">Containers Orchestrated</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-num">01</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">// Tech Stack</div>
+      <div class="section-title">Core Capabilities</div>
+    </div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Container Orchestration</div>
+      <div class="skill-tags">
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Helm</span>
+        <span class="tag">Docker Compose</span>
+      </div>
+      <div class="skill-bars">
+        <div class="bar-item">
+          <div class="bar-label"><span>Kubernetes</span><span>92%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Docker</span><span>96%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="96"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloud Platforms</div>
+      <div class="skill-tags">
+        <span class="tag cyan">AWS</span>
+        <span class="tag cyan">Azure</span>
+        <span class="tag cyan">GCP</span>
+        <span class="tag cyan">EC2 / EKS</span>
+      </div>
+      <div class="skill-bars">
+        <div class="bar-item">
+          <div class="bar-label"><span>AWS</span><span>90%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Azure</span><span>82%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="82"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔄</div>
+      <div class="skill-name">CI/CD Pipelines</div>
+      <div class="skill-tags">
+        <span class="tag orange">Jenkins</span>
+        <span class="tag orange">GitHub Actions</span>
+        <span class="tag orange">ArgoCD</span>
+        <span class="tag orange">GitLab CI</span>
+      </div>
+      <div class="skill-bars">
+        <div class="bar-item">
+          <div class="bar-label"><span>Jenkins</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>GitHub Actions</span><span>94%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="94"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🏗️</div>
+      <div class="skill-name">Infrastructure as Code</div>
+      <div class="skill-tags">
+        <span class="tag">Terraform</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">Pulumi</span>
+        <span class="tag">CloudFormation</span>
+      </div>
+      <div class="skill-bars">
+        <div class="bar-item">
+          <div class="bar-label"><span>Terraform</span><span>91%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="91"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Ansible</span><span>85%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Monitoring & Observability</div>
+      <div class="skill-tags">
+        <span class="tag cyan">Prometheus</span>
+        <span class="tag cyan">Grafana</span>
+        <span class="tag cyan">ELK Stack</span>
+        <span class="tag cyan">Datadog</span>
+      </div>
+      <div class="skill-bars">
+        <div class="bar-item">
+          <div class="bar-label"><span>Prometheus + Grafana</span><span>89%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="89"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-name">Security & Scripting</div>
+      <div class="skill-tags">
+        <span class="tag orange">Bash</span>
+        <span class="tag orange">Python</span>
+        <span class="tag orange">Vault</span>
+        <span class="tag orange">SAST/DAST</span>
+      </div>
+      <div class="skill-bars">
+        <div class="bar-item">
+          <div class="bar-label"><span>Bash / Python</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <div class="section-num">02</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">// Deployments</div>
+      <div class="section-title">Featured Projects</div>
+    </div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card featured fade-in">
+      <div class="project-num">01</div>
+      <div class="project-tag">// Featured Project</div>
+      <div class="project-name">Zero-Downtime Multi-Cloud<br>Kubernetes Migration</div>
+      <p class="project-desc">Architected and executed a seamless migration of a monolithic application to a Kubernetes-native microservices setup across AWS EKS and GCP GKE. Achieved 99.99% uptime throughout with blue-green deployment strategy and automated rollback pipelines.</p>
+      <div class="project-stack">
+        <span class="tag">Kubernetes</span>
+        <span class="tag cyan">AWS EKS</span>
+        <span class="tag cyan">GCP GKE</span>
+        <span class="tag orange">Terraform</span>
+        <span class="tag">ArgoCD</span>
+        <span class="tag orange">Prometheus</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">02</div>
+      <div class="project-tag">// Automation</div>
+      <div class="project-name">GitOps CI/CD Platform</div>
+      <p class="project-desc">Built an end-to-end GitOps pipeline using GitHub Actions + ArgoCD with automated security scanning, multi-environment promotion, and Slack-integrated approvals.</p>
+      <div class="project-stack">
+        <span class="tag orange">GitHub Actions</span>
+        <span class="tag">ArgoCD</span>
+        <span class="tag orange">Snyk</span>
+        <span class="tag cyan">Slack API</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">03</div>
+      <div class="project-tag">// Infrastructure</div>
+      <div class="project-name">IaC-Driven Cloud Factory</div>
+      <p class="project-desc">Developed a reusable Terraform module library for instant cloud environment provisioning — spin up full-stack environments in under 10 minutes with built-in compliance checks.</p>
+      <div class="project-stack">
+        <span class="tag orange">Terraform</span>
+        <span class="tag">Ansible</span>
+        <span class="tag cyan">AWS</span>
+        <span class="tag orange">HashiCorp Vault</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-num">04</div>
+      <div class="project-tag">// Observability</div>
+      <div class="project-name">Unified Monitoring Stack</div>
+      <p class="project-desc">Deployed a full observability platform with Prometheus, Grafana dashboards, and ELK stack integration — reduced MTTR by 60% with intelligent alerting.</p>
+      <div class="project-stack">
+        <span class="tag cyan">Prometheus</span>
+        <span class="tag cyan">Grafana</span>
+        <span class="tag">ELK</span>
+        <span class="tag orange">PagerDuty</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIKER SECTION -->
+<section id="hiker">
+  <div class="section-header fade-in">
+    <div class="section-num">03</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">// Off-Grid Mode</div>
+      <div class="section-title">The Other Terminal</div>
+    </div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="hiker-content">
+    <div class="hiker-text fade-in">
+      <p>When I'm not orchestrating containers, I'm orchestrating <strong>summit attempts</strong>. Hiking isn't just a hobby — it's where I debug my mind and optimize my perspective.</p>
+      <p>The same principles apply: <strong>plan your route, monitor your vitals, have a rollback plan</strong> (going back down counts), and never push to production — I mean the summit — without testing the trail conditions first.</p>
+      <p>Part-time hiker, full-time infrastructure whisperer. The mountains load balance my work-life ratio.</p>
+
+      <div class="philosophy">
+        <p>"Infrastructure should be as resilient as a mountain trail — immovable under pressure, scalable to any elevation, and always navigable even when the weather turns. You don't fear the storm, you provision for it."</p>
+      </div>
+    </div>
+
+    <div class="trails-grid fade-in">
+      <div class="trail-card">
+        <div class="trail-peak">ROOPKUND</div>
+        <div class="trail-elev">▲ 5,029m</div>
+        <div class="trail-loc">Uttarakhand, India</div>
+      </div>
+      <div class="trail-card">
+        <div class="trail-peak">HAMPTA PASS</div>
+        <div class="trail-elev">▲ 4,270m</div>
+        <div class="trail-loc">Himachal Pradesh</div>
+      </div>
+      <div class="trail-card">
+        <div class="trail-peak">KEDARKANTHA</div>
+        <div class="trail-elev">▲ 3,810m</div>
+        <div class="trail-loc">Uttarakhand, India</div>
+      </div>
+      <div class="trail-card">
+        <div class="trail-peak">VALLEY OF FLOWERS</div>
+        <div class="trail-elev">▲ 3,658m</div>
+        <div class="trail-loc">Gharwal Himalaya</div>
+      </div>
+      <div class="trail-card">
+        <div class="trail-peak">TRIUND</div>
+        <div class="trail-elev">▲ 2,828m</div>
+        <div class="trail-loc">Dharamshala, HP</div>
+      </div>
+      <div class="trail-card">
+        <div class="trail-peak">BRAHMATAL</div>
+        <div class="trail-elev">▲ 3,710m</div>
+        <div class="trail-loc">Uttarakhand, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in" style="justify-content:center; text-align:center; flex-direction:column; align-items:center; gap:0.5rem">
+    <div class="section-eyebrow">// Handshake Protocol</div>
+    <div class="section-title">Let's Connect</div>
+  </div>
+
+  <div class="contact-inner fade-in">
+    <p>Whether you're looking to build resilient infrastructure, scale cloud systems, or just want to swap trail stories — I'm always open to a good conversation. Ping me and I'll respond faster than a Kubernetes pod restart.</p>
+    <a href="mailto:venkat@email.com" class="btn-primary" style="display:inline-block;">venkat@email.com</a>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/venkat-sai-naidu" class="contact-link" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/venkatsainaidu" class="contact-link" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 <span>Venkat Sai Naidu</span> — DevOps Engineer</div>
+  <div>Built with <span>terminals & trail mix</span> 🏔️</div>
+  <div>Uptime: <span id="uptime">100%</span></div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a, button, .skill-card, .project-card, .trail-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    cursorRing.style.width = '50px'; cursorRing.style.height = '50px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    cursorRing.style.width = '36px'; cursorRing.style.height = '36px';
+  });
+});
+
+// SCROLL PROGRESS
+const scrollProgress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  scrollProgress.style.width = pct + '%';
+});
+
+// TERMINAL TYPEWRITER
+const lines = [
+  { type: 'cmd', prompt: '~$', text: 'whoami' },
+  { type: 'out', cls: 'success', text: 'venkat_sai_naidu // DevOps Engineer' },
+  { type: 'cmd', prompt: '~$', text: 'kubectl get nodes' },
+  { type: 'out', cls: 'success', text: '✓ prod-cluster    Ready   5d' },
+  { type: 'out', cls: 'success', text: '✓ staging-cluster  Ready   2d' },
+  { type: 'cmd', prompt: '~$', text: 'terraform plan' },
+  { type: 'out', cls: 'info', text: '▶ Plan: 12 to add, 0 to destroy' },
+  { type: 'cmd', prompt: '~$', text: 'cat /hiker/status.txt' },
+  { type: 'out', cls: '', text: '🏔 Next trail: TBD. Always ready.' },
+  { type: 'cursor' }
+];
+
+const body = document.getElementById('terminalBody');
+let i = 0;
+function renderLine() {
+  if (i >= lines.length) return;
+  const l = lines[i++];
+  const div = document.createElement('div');
+  if (l.type === 'cursor') {
+    body.innerHTML += '<div class="t-line"><span class="t-prompt">~$</span><span class="t-cursor"></span></div>';
+    return;
+  }
+  if (l.type === 'cmd') {
+    div.className = 't-line';
+    div.innerHTML = `<span class="t-prompt">${l.prompt}</span><span class="t-cmd"> ${l.text}</span>`;
+  } else {
+    div.className = `t-output${l.cls ? ' ' + l.cls : ''}`;
+    div.textContent = l.text;
+  }
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+  setTimeout(renderLine, l.type === 'cmd' ? 800 : 300);
+}
+setTimeout(renderLine, 1200);
+
+// PARTICLES
+const particlesContainer = document.getElementById('particles');
+for (let p = 0; p < 25; p++) {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.style.left = Math.random() * 100 + '%';
+  particle.style.animationDuration = (8 + Math.random() * 12) + 's';
+  particle.style.animationDelay = (Math.random() * 10) + 's';
+  particle.style.width = particle.style.height = (Math.random() > 0.7 ? 3 : 2) + 'px';
+  if (Math.random() > 0.7) particle.style.background = 'var(--cyan)';
+  particlesContainer.appendChild(particle);
+}
+
+// FADE IN ON SCROLL
+const faders = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, idx) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), idx * 80);
+    }
+  });
+}, { threshold: 0.1 });
+faders.forEach(el => observer.observe(el));
+
+// COUNTER ANIMATION
+const counters = document.querySelectorAll('[data-count]');
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.count);
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current) + (el.dataset.count === '99' ? '%' : '+');
+      }, 20);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// SKILL BARS
+const bars = document.querySelectorAll('.bar-fill');
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.width = entry.target.dataset.width + '%';
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+bars.forEach(b => barObserver.observe(b));
+
+// UPTIME
+document.getElementById('uptime').textContent = '99.99%';
+</script>
+</body>
+</html>
